@@ -1,0 +1,59 @@
+{
+  "name": "dt-restaurant-pos",
+  "version": "1.0.0",
+  "description": "Production-ready Restaurant POS desktop app for Windows",
+  "main": "electron/main.js",
+  "author": "DT POS",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dev": "concurrently \"npm:watch:renderer\" \"npm:watch:electron\"",
+    "watch:renderer": "vite --config renderer/vite.config.js",
+    "watch:electron": "wait-on tcp:5173 && cross-env NODE_ENV=development electron .",
+    "build:renderer": "vite build --config renderer/vite.config.js",
+    "build": "npm run build:renderer && electron-builder",
+    "lint": "eslint ."
+  },
+  "build": {
+    "appId": "com.dt.pos",
+    "productName": "DT Restaurant POS",
+    "files": [
+      "electron/**/*",
+      "renderer/dist/**/*",
+      "README.md",
+      "assets/**/*"
+    ],
+    "directories": {
+      "buildResources": "assets"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "DT-Restaurant-POS-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.5.0",
+    "dayjs": "^1.11.13",
+    "electron-store": "^10.0.1"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "cross-env": "^7.0.3",
+    "electron": "^31.2.1",
+    "electron-builder": "^24.13.3",
+    "eslint": "^9.9.0",
+    "vite": "^5.4.2",
+    "wait-on": "^7.2.0"
+  }
+}
